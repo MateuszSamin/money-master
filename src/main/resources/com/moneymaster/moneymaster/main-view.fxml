@@ -20,9 +20,11 @@
     </columnConstraints>
     <rowConstraints>
         <RowConstraints vgrow="NEVER"/>
+        <RowConstraints vgrow="NEVER"/>
         <RowConstraints vgrow="ALWAYS"/>
     </rowConstraints>
-    <HBox spacing="40" GridPane.rowIndex="0" GridPane.columnIndex="0">
+    <Label fx:id="userName" GridPane.rowIndex="0" styleClass="user-name"/>
+    <HBox spacing="40" GridPane.rowIndex="1" GridPane.columnIndex="0">
         <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
             <Label text="STAN KONTA" styleClass="stat-title"/>
             <Label fx:id="balanceLabel" styleClass="stat-value"/>
@@ -36,7 +38,7 @@
             <Label fx:id="daysLabel" styleClass="stat-value"/>
         </VBox>
     </HBox>
-    <VBox styleClass="event-panel" GridPane.rowIndex="1" GridPane.columnIndex="0">
+    <VBox styleClass="event-panel" GridPane.rowIndex="2" GridPane.columnIndex="0">
         <Label text="ZDARZENIE" styleClass="panel-header"/>
         <VBox styleClass="event-body" spacing="14" VBox.vgrow="ALWAYS">
             <Label fx:id="eventTitle" styleClass="event-title"/>
@@ -46,12 +48,12 @@
             </VBox>
         </VBox>
     </VBox>
-    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1">
+    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1">
         <Label text="OPCJE" styleClass="stat-title"/>
         <Button fx:id="saveBtn" text="ZAPISZ STAN" styleClass="opt-btn" />
         <Button fx:id="exitBtn" text="WYJDŹ DO MENU" styleClass="opt-btn" />
     </VBox>
-    <VBox styleClass="notif-panel" spacing="16" GridPane.rowIndex="1" GridPane.columnIndex="1">
+    <VBox styleClass="notif-panel" spacing="16" GridPane.rowIndex="2" GridPane.columnIndex="1">
         <Label text="POWIADOMIENIA:" styleClass="notif-header"/>
         <ScrollPane styleClass="notif-scroll" fitToWidth="true" VBox.vgrow="ALWAYS"
                     hbarPolicy="NEVER">

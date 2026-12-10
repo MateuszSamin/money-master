@@ -19,6 +19,7 @@ public class MainController {
         Option(String name, int cost) { this.name = name; this.cost = cost; }
     }
 
+    @FXML Label userName;
     @FXML Label balanceLabel;
     @FXML Label goalLabel;
     @FXML Label daysLabel;
@@ -33,6 +34,7 @@ public class MainController {
 
     @FXML
     private void initialize(){
+        userName.setText("Mateusz");
         refreshStats();
         showEvent("Telefon się zepsuł!", "Wybierz opcję naprawy:",
                 Arrays.asList(new Option("Tania naprawa", -100),

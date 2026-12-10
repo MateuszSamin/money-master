@@ -3,6 +3,12 @@
     -fx-font-family: "System";
 }
 
+.user-name{
+    -fx-text-fill: #2b2b30;
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+}
+
 .stat-card {
     -fx-background-color: #2b2b30;
     -fx-background-radius: 18;
