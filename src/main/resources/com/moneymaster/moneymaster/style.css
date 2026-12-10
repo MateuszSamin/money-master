@@ -51,7 +51,33 @@
     -fx-padding: 0 0 0 8;
 }
 
-
+.option-row {
+    -fx-background-color: #e2ecfd;
+    -fx-background-radius: 16;
+    -fx-border-color: #d2e0fa;
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 20 22 20 10;
+    -fx-cursor: hand;
+}
+.option-row:hover {
+    -fx-background-color: #d4e3fd;
+    -fx-border-color: #8fb3f3;
+    -fx-effect: dropshadow(gaussian, rgba(70, 120, 220, 0.20), 10, 0, 0, 2);
+}
+.option-row:pressed {
+    -fx-background-color: #c2d6fb;
+}
+.option-row:disabled {
+    -fx-opacity: 0.45;
+}
+.option-name, .option-cost {
+    -fx-text-fill: #1c1c21;
+    -fx-font-size: 15px;
+}
+.option-cost {
+    -fx-font-weight: bold;
+}
 
 .notif-panel {
     -fx-background-color: #2b2b30;
@@ -65,6 +91,19 @@
     -fx-font-weight: bold;
 }
 
+.notif-dot {
+    -fx-fill: #b7cefb;
+}
+.notif-text {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+.notif-text-old {
+    -fx-text-fill: #9a9daa;
+    -fx-font-weight: normal;
+}
 
 .notif-scroll,
 .notif-scroll > .viewport {
