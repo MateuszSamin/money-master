@@ -10,36 +10,31 @@
            styleClass="root-pane" stylesheets="@style.css"
            prefHeight="680.0" prefWidth="1120.0">
 
-    <VBox styleClass="login-card" spacing="18" maxWidth="460" maxHeight="-Infinity">
+    <VBox styleClass="login-card" spacing="18" maxWidth="480" maxHeight="-Infinity">
         <Label text="WITAJ W" styleClass="login-kicker"/>
         <Label text="Money Master" styleClass="login-title"/>
         <Label text="Naucz się zarządzać budżetem, zanim budżet zacznie zarządzać Tobą."
                styleClass="login-subtitle" wrapText="true"/>
 
         <VBox spacing="8">
-            <VBox.margin><Insets top="10"/></VBox.margin>
+            <VBox.margin><Insets top="6"/></VBox.margin>
             <Label text="Jak masz na imię?" styleClass="field-label"/>
-            <TextField fx:id="nameField" promptText="Wpisz imię gracza"
-                       styleClass="name-field" onAction="#onNewGame"/>
-        </VBox>
-        <VBox spacing="8">
-            <VBox.margin><Insets top="10"/></VBox.margin>
-            <Label text="Z jakim bużdetem zaczynamy?" styleClass="field-label"/>
-            <TextField fx:id="balanceField" promptText="Podaj kwote z przedziału 2000 - 4000"
-                       styleClass="name-field" onAction="#onNewGame"/>
-        </VBox>
-        <VBox spacing="8">
-            <VBox.margin><Insets top="10"/></VBox.margin>
-            <Label text="Jak masz cel(ile chcesz zaoszczędzić)?" styleClass="field-label"/>
-            <TextField fx:id="goalField" promptText="Podaj kwotę z przedziału 200 - 1500"
-                       styleClass="name-field" onAction="#onNewGame"/>
+            <TextField fx:id="nameField" promptText="Wpisz imię gracza" styleClass="name-field"/>
         </VBox>
 
         <VBox spacing="8">
-            <VBox.margin><Insets top="10"/></VBox.margin>
-            <Label text="Ile dni(tur) chcesz rozegrać?" styleClass="field-label"/>
-            <TextField fx:id="daysField" promptText="Podaj liczbe z przedziału 30 - 120"
-                       styleClass="name-field" onAction="#onNewGame"/>
+            <Label text="Z jakim budżetem zaczynamy?" styleClass="field-label"/>
+            <HBox fx:id="balanceOptions" spacing="10"/>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="Jaki masz cel (ile chcesz zaoszczędzić)?" styleClass="field-label"/>
+            <HBox fx:id="goalOptions" spacing="10"/>
+        </VBox>
+
+        <VBox spacing="8">
+            <Label text="Ile dni (tur) chcesz rozegrać?" styleClass="field-label"/>
+            <HBox fx:id="daysOptions" spacing="10"/>
         </VBox>
 
         <VBox spacing="12">
@@ -49,6 +44,6 @@
             <Button text="Wczytaj grę" fx:id="selectExistingGameBtn" styleClass="secondary-button"
                     maxWidth="Infinity" onAction="#onLoadGame"/>
         </VBox>
-        <Label text="" fx:id="errorLabel"/>
+        <Label fx:id="errorLabel" styleClass="form-hint"/>
     </VBox>
 </StackPane>

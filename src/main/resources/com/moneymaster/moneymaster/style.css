@@ -222,3 +222,30 @@
     -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
+
+.choice-button {
+    -fx-background-color: #1a1a1f, #3a3a44;
+    -fx-background-insets: 0, 0 0 4 0;
+    -fx-background-radius: 12;
+    -fx-padding: 12 10 16 10;
+    -fx-text-fill: #dfe2ea;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.choice-button:hover {
+    -fx-background-color: #1a1a1f, #464652;
+    -fx-translate-y: -1;
+}
+.choice-button:selected {
+    -fx-background-color: #d96a12, linear-gradient(to bottom, #ffa24c, #ff8a2a);
+    -fx-text-fill: #ffffff;
+}
+.choice-button:pressed {
+    -fx-background-insets: 0, 3 0 1 0;
+    -fx-translate-y: 1;
+}
+.choice-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
