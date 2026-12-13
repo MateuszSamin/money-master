@@ -28,13 +28,20 @@ public class MainController {
     @FXML VBox optionsBox;
     @FXML VBox notificationsBox;
 
-    private double balance = 3700;
-    private double goal = 700;
-    private int days = 10;
+    private double balance;
+    private double goal;
+    private int days;
 
-    @FXML
-    private void initialize(){
-        userName.setText("Mateusz");
+    public void setGameInfo(String userName, double balance, double goal, int days){
+        this.userName.setText("Witaj " + userName);
+        this.balance = balance;
+        this.goal = goal;
+        this.days = days;
+
+        startGame();
+    }
+
+    private void startGame(){
         refreshStats();
         showEvent("Telefon się zepsuł!", "Wybierz opcję naprawy:",
                 Arrays.asList(new Option("Tania naprawa", -100),

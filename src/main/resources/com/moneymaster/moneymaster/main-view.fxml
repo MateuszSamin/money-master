@@ -1,19 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<?import javafx.geometry.Insets?>
 <GridPane xmlns:fx="http://javafx.com/fxml"
           fx:controller="com.moneymaster.moneymaster.MainController"
           styleClass="root-pane" stylesheets="@style.css"
-          hgap="20" vgap="36">
+          hgap="36" vgap="28">
     <padding>
-        <Insets top="48" right="32" bottom="48" left="56"/>
+        <Insets top="32" right="32" bottom="48" left="56"/>
     </padding>
+
     <columnConstraints>
         <ColumnConstraints hgrow="ALWAYS"/>
         <ColumnConstraints minWidth="270" prefWidth="270"/>
@@ -23,7 +21,17 @@
         <RowConstraints vgrow="NEVER"/>
         <RowConstraints vgrow="ALWAYS"/>
     </rowConstraints>
-    <Label fx:id="userName" GridPane.rowIndex="0" styleClass="user-name"/>
+
+    <HBox alignment="CENTER_LEFT" spacing="12"
+          GridPane.rowIndex="0" GridPane.columnIndex="0" GridPane.columnSpan="2">
+        <Label fx:id="userName" styleClass="user-name"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="saveBtn" text="ZAPISZ STAN"
+                styleClass="primary-button, toolbar-button"/>
+        <Button fx:id="exitBtn" text="WYJDŹ DO MENU"
+                styleClass="secondary-button, toolbar-button"/>
+    </HBox>
+
     <HBox spacing="40" GridPane.rowIndex="1" GridPane.columnIndex="0">
         <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
             <Label text="STAN KONTA" styleClass="stat-title"/>
@@ -38,6 +46,7 @@
             <Label fx:id="daysLabel" styleClass="stat-value"/>
         </VBox>
     </HBox>
+
     <VBox styleClass="event-panel" GridPane.rowIndex="2" GridPane.columnIndex="0">
         <Label text="ZDARZENIE" styleClass="panel-header"/>
         <VBox styleClass="event-body" spacing="14" VBox.vgrow="ALWAYS">
@@ -48,12 +57,10 @@
             </VBox>
         </VBox>
     </VBox>
-    <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1">
-        <Label text="OPCJE" styleClass="stat-title"/>
-        <Button fx:id="saveBtn" text="ZAPISZ STAN" styleClass="opt-btn" />
-        <Button fx:id="exitBtn" text="WYJDŹ DO MENU" styleClass="opt-btn" />
-    </VBox>
-    <VBox styleClass="notif-panel" spacing="16" GridPane.rowIndex="2" GridPane.columnIndex="1">
+
+    <VBox styleClass="notif-panel" spacing="16"
+          GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.rowSpan="2"
+          GridPane.vgrow="ALWAYS" maxHeight="Infinity">
         <Label text="POWIADOMIENIA:" styleClass="notif-header"/>
         <ScrollPane styleClass="notif-scroll" fitToWidth="true" VBox.vgrow="ALWAYS"
                     hbarPolicy="NEVER">
