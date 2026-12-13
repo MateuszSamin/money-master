@@ -33,6 +33,41 @@ public class LoginController {
         daysGroup    = createChoices(daysOptions,    new int[]{30, 90, 120},      " dni");
     }
 
+    @FXML
+    public void onNewGame(ActionEvent actionEvent) {
+        String name = nameField.getText().trim();
+        if (name.isEmpty()) {
+            errorLabel.setText("Podaj imię gracza.");
+            nameField.requestFocus();
+            return;
+        }
+
+        if(name.length() > 15){
+            errorLabel.setText("Podane imię ma zbyt dużo znaków.");
+            nameField.requestFocus();
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    LoginController.class.getResource("main-view.fxml"));
+            Parent mainView = loader.load();
+            MainController controller = loader.getController();
+
+            controller.setGameInfo(name,
+                    selectedValue(balanceGroup),
+                    selectedValue(goalGroup),
+                    selectedValue(daysGroup));
+            createNewGameBtn.getScene().setRoot(mainView);
+        } catch (IOException exception) {
+            errorLabel.setText("Nie udało się stworzyć nowej gry");
+        }
+    }
+
+    @FXML
+    public void onLoadGame(ActionEvent actionEvent) {
+    }
+
     private ToggleGroup createChoices(HBox box, int[] values, String suffix) {
         ToggleGroup group = new ToggleGroup();
 
@@ -59,33 +94,5 @@ public class LoginController {
 
     private int selectedValue(ToggleGroup group) {
         return (int) group.getSelectedToggle().getUserData();
-    }
-
-    @FXML
-    public void onNewGame(ActionEvent actionEvent) {
-        String name = nameField.getText().trim();
-        if (name.isEmpty()) {
-            errorLabel.setText("Podaj imię gracza.");
-            nameField.requestFocus();
-            return;
-        }
-
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    LoginController.class.getResource("main-view.fxml"));
-            Parent mainView = loader.load();
-            MainController controller = loader.getController();
-            controller.setGameInfo(name,
-                    selectedValue(balanceGroup),
-                    selectedValue(goalGroup),
-                    selectedValue(daysGroup));
-            createNewGameBtn.getScene().setRoot(mainView);
-        } catch (IOException exception) {
-            errorLabel.setText("Nie udało się stworzyć nowej gry");
-        }
-    }
-
-    @FXML
-    public void onLoadGame(ActionEvent actionEvent) {
     }
 }
