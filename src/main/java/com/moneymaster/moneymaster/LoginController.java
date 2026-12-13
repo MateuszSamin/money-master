@@ -1,5 +1,6 @@
 package com.moneymaster.moneymaster;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -66,6 +67,11 @@ public class LoginController {
 
     @FXML
     public void onLoadGame(ActionEvent actionEvent) {
+    }
+
+    @FXML
+    public void onQuit(ActionEvent actionEvent) {
+        Platform.exit();
     }
 
     private ToggleGroup createChoices(HBox box, int[] values, String suffix) {

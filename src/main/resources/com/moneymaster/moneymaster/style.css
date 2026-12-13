@@ -249,3 +249,26 @@
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
 }
+
+.quit-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #4a4b55;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 12 20 12 20;
+    -fx-text-fill: #b9bcc8;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.quit-button:hover {
+    -fx-border-color: #ff9a3c;
+    -fx-text-fill: #ffb978;
+}
+.quit-button:pressed {
+    -fx-background-color: rgba(255, 138, 42, 0.12);
+}
+.quit-button:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}

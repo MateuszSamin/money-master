@@ -43,6 +43,8 @@
                     maxWidth="Infinity" onAction="#onNewGame" defaultButton="true"/>
             <Button text="Wczytaj grę" fx:id="selectExistingGameBtn" styleClass="secondary-button"
                     maxWidth="Infinity" onAction="#onLoadGame"/>
+            <Button text="Wyjdź z gry" styleClass="quit-button"
+                    maxWidth="Infinity" onAction="#onQuit"/>
         </VBox>
         <Label fx:id="errorLabel" styleClass="form-hint"/>
     </VBox>
