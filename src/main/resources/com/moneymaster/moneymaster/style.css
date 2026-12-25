@@ -1,6 +1,6 @@
 .root-pane {
     -fx-background-color: #ffffff;
-    -fx-font-family: "System";
+    -fx-font-family: "Arial";
 }
 
 .user-name{
@@ -280,6 +280,7 @@
     -fx-background-radius: 14;
     -fx-border-radius: 14;
     -fx-padding: 14;
+    -fx-font-family: "Arial";
 }
 .exit-popup .header-panel {
     -fx-background-color: transparent;
