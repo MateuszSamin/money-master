@@ -55,10 +55,10 @@ public class LoginController {
             Parent mainView = loader.load();
             MainController controller = loader.getController();
 
-            controller.setGameInfo(name,
+            controller.setGameState(new GameState(name,
                     selectedValue(balanceGroup),
                     selectedValue(goalGroup),
-                    selectedValue(daysGroup));
+                    selectedValue(daysGroup)));
             createNewGameBtn.getScene().setRoot(mainView);
         } catch (IOException exception) {
             errorLabel.setText("Nie udało się stworzyć nowej gry");

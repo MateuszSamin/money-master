@@ -2,15 +2,16 @@ package com.moneymaster.moneymaster;
 
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Circle;
-
 import java.util.Arrays;
 import java.util.List;
+import java.io.IOException;
 
 public class MainController {
     private static class Option {
@@ -27,39 +28,52 @@ public class MainController {
     @FXML Label eventSubtitle;
     @FXML VBox optionsBox;
     @FXML VBox notificationsBox;
+    @FXML Button saveBtn;
+    @FXML Button exitBtn;
 
-    private double balance;
-    private double goal;
-    private int days;
+    private final GameStorage storage = new GameStorage();
+    private GameState state;
+    private String currentQuestion;
+    private EventType currentEventType;
 
-    public void setGameInfo(String userName, double balance, double goal, int days){
-        this.userName.setText("Witaj " + userName);
-        this.balance = balance;
-        this.goal = goal;
-        this.days = days;
-
+    public void setGameState(GameState state) {
+        this.state = state;
+        userName.setText("Witaj " + state.getPlayerName());
         startGame();
     }
 
-    private void startGame(){
+    private void startGame() {
         refreshStats();
-        showEvent("Telefon się zepsuł!", "Wybierz opcję naprawy:",
+        showEvent("Telefon się zepsuł!", "Wybierz opcję naprawy:", EventType.SIMPLE,
                 Arrays.asList(new Option("Tania naprawa", -100),
                         new Option("Solidna naprawa", -500)));
         addNotification("Awaria telefonu!");
     }
 
-    private void refreshStats(){
-        balanceLabel.setText(String.valueOf(balance) + " zł");
-        goalLabel.setText(String.valueOf(goal) + " zł");
-        daysLabel.setText(String.valueOf(days) + " dni");
+    @FXML
+    private void onSave() {
+        try {
+            storage.save(state);
+            addNotification("Gra zapisana");
+        } catch (IOException exception) {
+            addNotification("Nie udało się zapisać gry");
+        }
     }
 
-    private void showEvent(String title, String subtitle, List<Option> options){
-        eventTitle.setText(String.valueOf(title));
-        eventSubtitle.setText(String.valueOf(subtitle));
+    private void refreshStats() {
+        balanceLabel.setText(state.getBalance() + " zł");
+        goalLabel.setText(state.getGoal() + " zł");
+        daysLabel.setText(state.getRemainingRounds() + " dni");
+    }
+
+    private void showEvent(String title, String subtitle, EventType type, List<Option> options) {
+        currentQuestion = title;
+        currentEventType = type;
+
+        eventTitle.setText(title);
+        eventSubtitle.setText(subtitle);
         optionsBox.getChildren().clear();
-        for (Option option : options){
+        for (Option option : options) {
             optionsBox.getChildren().add(createOptionRow(option));
         }
     }
@@ -77,13 +91,13 @@ public class MainController {
         HBox row = new HBox(name, spacer, cost);
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("option-row");
-        row.setDisable(option.cost > balance);
+        row.setDisable(state.getBalance() + option.cost < 0);
         row.setOnMouseClicked(e -> chooseOption(option));
         return row;
     }
 
     private void chooseOption(Option option) {
-        balance += option.cost;
+        state.applyChoice(currentQuestion, option.name, currentEventType, option.cost);
         refreshStats();
         addNotification("Wybrano: " + option.name + " (" + option.cost + " zł)");
 

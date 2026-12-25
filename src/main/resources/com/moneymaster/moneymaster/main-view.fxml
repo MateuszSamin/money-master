@@ -27,7 +27,7 @@
         <Label fx:id="userName" styleClass="user-name"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button fx:id="saveBtn" text="ZAPISZ STAN"
-                styleClass="primary-button, toolbar-button"/>
+                styleClass="primary-button, toolbar-button" onAction="#onSave"/>
         <Button fx:id="exitBtn" text="WYJDŹ DO MENU"
                 styleClass="secondary-button, toolbar-button"/>
     </HBox>
