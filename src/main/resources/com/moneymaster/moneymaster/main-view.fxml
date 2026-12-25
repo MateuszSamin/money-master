@@ -29,7 +29,7 @@
         <Button fx:id="saveBtn" text="ZAPISZ STAN"
                 styleClass="primary-button, toolbar-button" onAction="#onSave"/>
         <Button fx:id="exitBtn" text="WYJDŹ DO MENU"
-                styleClass="secondary-button, toolbar-button"/>
+                styleClass="secondary-button, toolbar-button" onAction="#onExit"/>
     </HBox>
 
     <HBox spacing="40" GridPane.rowIndex="1" GridPane.columnIndex="0">

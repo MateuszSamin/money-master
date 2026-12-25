@@ -272,3 +272,24 @@
     -fx-focus-color: transparent;
     -fx-faint-focus-color: transparent;
 }
+
+.exit-popup {
+    -fx-background-color: #2b2b30;
+    -fx-border-color: #ff8a2a;
+    -fx-border-width: 2;
+    -fx-background-radius: 14;
+    -fx-border-radius: 14;
+    -fx-padding: 14;
+}
+.exit-popup .header-panel {
+    -fx-background-color: transparent;
+}
+.exit-popup .header-panel .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+.exit-popup .content.label {
+    -fx-text-fill: #c4c7d1;
+    -fx-font-size: 15px;
+}

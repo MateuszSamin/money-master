@@ -1,14 +1,18 @@
 package com.moneymaster.moneymaster;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.Parent;
+import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.stage.StageStyle;
+
 import java.util.Arrays;
 import java.util.List;
 import java.io.IOException;
@@ -31,6 +35,7 @@ public class MainController {
     @FXML Button saveBtn;
     @FXML Button exitBtn;
 
+    private static final String GAME_SAVED = "Gra zapisana";
     private final GameStorage storage = new GameStorage();
     private GameState state;
     private String currentQuestion;
@@ -52,11 +57,73 @@ public class MainController {
 
     @FXML
     private void onSave() {
+        saveGame();
+    }
+
+    private boolean saveGame() {
         try {
             storage.save(state);
-            addNotification("Gra zapisana");
+            addNotification(GAME_SAVED);
+            return true;
         } catch (IOException exception) {
             addNotification("Nie udało się zapisać gry");
+            return false;
+        }
+    }
+
+    @FXML
+    private void onExit() {
+        if (isLastNotificationSave()) {
+            goToMenu();
+        } else {
+            showExitPopup();
+        }
+    }
+
+    private boolean isLastNotificationSave() {
+        if (notificationsBox.getChildren().isEmpty()) {
+            return false;
+        }
+        HBox newest = (HBox) notificationsBox.getChildren().get(0);
+        Label label = (Label) newest.getChildren().get(1);
+        return GAME_SAVED.equals(label.getText());
+    }
+
+    private void showExitPopup() {
+        ButtonType saveAndExit = new ButtonType("Zapisz stan gry", ButtonBar.ButtonData.OK_DONE);
+        ButtonType exitWithoutSave = new ButtonType("Wyjdź bez zapisu", ButtonBar.ButtonData.OTHER);
+
+        Alert popup = new Alert(Alert.AlertType.CONFIRMATION,
+                "Postęp od ostatniego zapisu zostanie utracony.",
+                saveAndExit, exitWithoutSave);
+        popup.initOwner(exitBtn.getScene().getWindow());
+        popup.initStyle(StageStyle.TRANSPARENT);
+        popup.setHeaderText("Na pewno chcesz wyjść bez zapisu?");
+        popup.setGraphic(null);
+
+        DialogPane pane = popup.getDialogPane();
+        pane.getScene().setFill(Color.TRANSPARENT);
+        pane.getStylesheets().add(MainController.class.getResource("style.css").toExternalForm());
+        pane.getStyleClass().add("exit-popup");
+        pane.lookupButton(saveAndExit).getStyleClass().add("primary-button");
+        pane.lookupButton(exitWithoutSave).getStyleClass().add("secondary-button");
+
+        ButtonType choice = popup.showAndWait().orElse(null);
+        if (choice == exitWithoutSave) {
+            goToMenu();
+        } else if (choice == saveAndExit && saveGame()) {
+            goToMenu();
+        }
+    }
+
+    private void goToMenu() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    MainController.class.getResource("login-view.fxml"));
+            Parent loginView = loader.load();
+            exitBtn.getScene().setRoot(loginView);
+        } catch (IOException exception) {
+            addNotification("Nie udało się wrócić do menu");
         }
     }
 
