@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="com.moneymaster.moneymaster.LoadController"
+           styleClass="root-pane" stylesheets="@style.css"
+           prefHeight="680.0" prefWidth="1120.0">
+
+    <VBox styleClass="login-card" spacing="18" maxWidth="560" maxHeight="-Infinity">
+        <Label text="Wczytaj grę" styleClass="login-title"/>
+        <Label text="Wybierz zapis, od którego chcesz kontynuować."
+               styleClass="login-subtitle" wrapText="true"/>
+        <Label fx:id="messageLabel" styleClass="form-hint"/>
+
+        <ScrollPane styleClass="notif-scroll" fitToWidth="true"
+                    hbarPolicy="NEVER" prefHeight="360">
+            <VBox fx:id="savesBox" spacing="12">
+                <padding><Insets top="4" right="10" bottom="4" left="2"/></padding>
+            </VBox>
+        </ScrollPane>
+
+        <Button text="Wróć do menu" styleClass="secondary-button"
+                maxWidth="Infinity" onAction="#onBack"/>
+    </VBox>
+</StackPane>

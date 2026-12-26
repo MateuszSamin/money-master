@@ -67,6 +67,14 @@ public class LoginController {
 
     @FXML
     public void onLoadGame(ActionEvent actionEvent) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    LoginController.class.getResource("load-view.fxml"));
+            Parent loadView = loader.load();
+            createNewGameBtn.getScene().setRoot(loadView);
+        } catch (IOException exception) {
+            errorLabel.setText("Nie udało się otworzyć listy zapisów");
+        }
     }
 
     @FXML

@@ -36,6 +36,7 @@ public class MainController {
     @FXML Button exitBtn;
 
     private static final String GAME_SAVED = "Gra zapisana";
+    private static final String GAME_LOADED = "Gra wczytana";
     private final GameStorage storage = new GameStorage();
     private GameState state;
     private String currentQuestion;
@@ -47,12 +48,23 @@ public class MainController {
         startGame();
     }
 
+    public void loadGame(GameState state) {
+        setGameState(state);
+        addNotification(GAME_LOADED);
+    }
+
     private void startGame() {
         refreshStats();
-        showEvent("Telefon się zepsuł!", "Wybierz opcję naprawy:", EventType.SIMPLE,
-                Arrays.asList(new Option("Tania naprawa", -100),
-                        new Option("Solidna naprawa", -500)));
-        addNotification("Awaria telefonu!");
+
+        if (state.getHistory().isEmpty()) {
+            showEvent("Telefon się zepsuł!", "Wybierz opcję naprawy:", EventType.SIMPLE,
+                    Arrays.asList(new Option("Tania naprawa", -100),
+                            new Option("Solidna naprawa", -500)));
+            addNotification("Awaria telefonu!");
+        } else {
+            eventTitle.setText("Witaj z powrotem!");
+            eventSubtitle.setText("Czekaj na kolejne zdarzenie.");
+        }
     }
 
     @FXML
@@ -86,7 +98,7 @@ public class MainController {
         }
         HBox newest = (HBox) notificationsBox.getChildren().get(0);
         Label label = (Label) newest.getChildren().get(1);
-        return GAME_SAVED.equals(label.getText());
+        return GAME_SAVED.equals(label.getText()) || GAME_LOADED.equals(label.getText());
     }
 
     private void showExitPopup() {

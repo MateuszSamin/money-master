@@ -294,3 +294,8 @@
     -fx-text-fill: #c4c7d1;
     -fx-font-size: 15px;
 }
+
+.save-details {
+    -fx-text-fill: #4a5470;
+    -fx-font-size: 13px;
+}
