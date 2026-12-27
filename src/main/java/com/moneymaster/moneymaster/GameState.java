@@ -13,6 +13,7 @@ public class GameState {
     private int currentRound = 1;
     private double balance;
     private List<Choice> history = new ArrayList<>();
+    private GameEvent.Scenario currentEvent;
 
     private GameState() {
     }
@@ -42,4 +43,6 @@ public class GameState {
     public int getCurrentRound() { return currentRound; }
     public double getBalance() { return balance; }
     public List<Choice> getHistory() { return history; }
+    public GameEvent.Scenario getCurrentEvent() { return currentEvent; }
+    public void setCurrentEvent(GameEvent.Scenario currentEvent) { this.currentEvent = currentEvent; }
 }

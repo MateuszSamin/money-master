@@ -13,16 +13,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.StageStyle;
 
-import java.util.Arrays;
-import java.util.List;
 import java.io.IOException;
 
 public class MainController {
-    private static class Option {
-        final String name;
-        final int cost;
-        Option(String name, int cost) { this.name = name; this.cost = cost; }
-    }
+    private static final String GAME_SAVED = "Gra zapisana";
+    private static final String GAME_LOADED = "Gra wczytana";
 
     @FXML Label userName;
     @FXML Label balanceLabel;
@@ -35,36 +30,93 @@ public class MainController {
     @FXML Button saveBtn;
     @FXML Button exitBtn;
 
-    private static final String GAME_SAVED = "Gra zapisana";
-    private static final String GAME_LOADED = "Gra wczytana";
-    private final GameStorage storage = new GameStorage();
-    private GameState state;
-    private String currentQuestion;
-    private EventType currentEventType;
+    private Player player;
 
-    public void setGameState(GameState state) {
-        this.state = state;
+    public void setGameState(GameState state) throws IOException {
+        player = new Player(state);
         userName.setText("Witaj " + state.getPlayerName());
-        startGame();
+        refreshView();
     }
 
-    public void loadGame(GameState state) {
+    public void loadGame(GameState state) throws IOException {
         setGameState(state);
         addNotification(GAME_LOADED);
     }
 
-    private void startGame() {
+    private void refreshView() {
         refreshStats();
-
-        if (state.getHistory().isEmpty()) {
-            showEvent("Telefon się zepsuł!", "Wybierz opcję naprawy:", EventType.SIMPLE,
-                    Arrays.asList(new Option("Tania naprawa", -100),
-                            new Option("Solidna naprawa", -500)));
-            addNotification("Awaria telefonu!");
+        if (player.isGameOver()) {
+            showGameOver();
         } else {
-            eventTitle.setText("Witaj z powrotem!");
-            eventSubtitle.setText("Czekaj na kolejne zdarzenie.");
+            showEvent(player.getCurrentEvent());
         }
+    }
+
+    private void refreshStats() {
+        GameState state = player.getState();
+        balanceLabel.setText(formatMoney(state.getBalance()));
+        goalLabel.setText(formatMoney(state.getGoal()));
+        daysLabel.setText(state.getRemainingRounds() + " dni");
+    }
+
+    private void showEvent(GameEvent.Scenario event) {
+        eventTitle.setText(event.title());
+        eventSubtitle.setText(event.question());
+        optionsBox.getChildren().clear();
+        for (GameEvent.Answer answer : event.answers()) {
+            optionsBox.getChildren().add(createOptionRow(answer));
+        }
+        addNotification(event.title());
+    }
+
+    private void showGameOver() {
+        GameState state = player.getState();
+        String balance = formatMoney(state.getBalance());
+        String goal = formatMoney(state.getGoal());
+
+        if (player.isGoalReached()) {
+            eventTitle.setText("Wygrana! Cel osiągnięty");
+            eventSubtitle.setText("Masz " + balance + ", a Twój cel to " + goal + ".");
+            addNotification("Wygrana!");
+        } else {
+            double missing = state.getGoal() - state.getBalance();
+            eventTitle.setText("Tym razem się nie udało");
+            eventSubtitle.setText("Masz " + balance + ", do celu zabrakło " + formatMoney(missing) + ".");
+            addNotification("Koniec gry");
+        }
+        optionsBox.getChildren().clear();
+    }
+
+    private HBox createOptionRow(GameEvent.Answer answer) {
+        Label name = new Label(answer.text());
+        name.getStyleClass().add("option-name");
+
+        Label amount = new Label(formatAmount(answer.amount()));
+        amount.getStyleClass().add("option-cost");
+
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+
+        HBox row = new HBox(name, spacer, amount);
+        row.setAlignment(Pos.CENTER_LEFT);
+        row.getStyleClass().add("option-row");
+        row.setDisable(!player.canAfford(answer));
+        row.setOnMouseClicked(e -> chooseOption(answer));
+        return row;
+    }
+
+    private void chooseOption(GameEvent.Answer answer) {
+        player.choose(answer);
+        addNotification(answer.text() + " (" + formatAmount(answer.amount()) + ")");
+        refreshView();
+    }
+
+    private String formatMoney(double value) {
+        return String.format("%.0f zł", value);
+    }
+
+    private String formatAmount(int amount) {
+        return (amount > 0 ? "+" : "") + amount + " zł";
     }
 
     @FXML
@@ -74,7 +126,7 @@ public class MainController {
 
     private boolean saveGame() {
         try {
-            storage.save(state);
+            player.save();
             addNotification(GAME_SAVED);
             return true;
         } catch (IOException exception) {
@@ -137,52 +189,6 @@ public class MainController {
         } catch (IOException exception) {
             addNotification("Nie udało się wrócić do menu");
         }
-    }
-
-    private void refreshStats() {
-        balanceLabel.setText(state.getBalance() + " zł");
-        goalLabel.setText(state.getGoal() + " zł");
-        daysLabel.setText(state.getRemainingRounds() + " dni");
-    }
-
-    private void showEvent(String title, String subtitle, EventType type, List<Option> options) {
-        currentQuestion = title;
-        currentEventType = type;
-
-        eventTitle.setText(title);
-        eventSubtitle.setText(subtitle);
-        optionsBox.getChildren().clear();
-        for (Option option : options) {
-            optionsBox.getChildren().add(createOptionRow(option));
-        }
-    }
-
-    private HBox createOptionRow(Option option) {
-        Label name = new Label(option.name);
-        name.getStyleClass().add("option-name");
-
-        Label cost = new Label("Kwota: " + option.cost + " zł");
-        cost.getStyleClass().add("option-cost");
-
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-
-        HBox row = new HBox(name, spacer, cost);
-        row.setAlignment(Pos.CENTER_LEFT);
-        row.getStyleClass().add("option-row");
-        row.setDisable(state.getBalance() + option.cost < 0);
-        row.setOnMouseClicked(e -> chooseOption(option));
-        return row;
-    }
-
-    private void chooseOption(Option option) {
-        state.applyChoice(currentQuestion, option.name, currentEventType, option.cost);
-        refreshStats();
-        addNotification("Wybrano: " + option.name + " (" + option.cost + " zł)");
-
-        eventTitle.setText("Zdarzenie rozwiązane");
-        eventSubtitle.setText("Wybrano: " + option.name + ". Czekaj na kolejne zdarzenie.");
-        optionsBox.getChildren().clear();
     }
 
     private void addNotification(String text) {

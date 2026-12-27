@@ -1,0 +1,116 @@
+[
+  {
+    "type": "SIMPLE",
+    "title": "Telefon się zepsuł!",
+    "question": "Wybierz opcję naprawy:",
+    "answers": [
+      { "text": "Tania naprawa", "amount": -100 },
+      { "text": "Solidna naprawa", "amount": -500 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Dodatkowa zmiana w pracy",
+    "question": "Szef pyta, czy zostaniesz dłużej. Co robisz?",
+    "answers": [
+      { "text": "Biorę całą zmianę", "amount": 250 },
+      { "text": "Zostaję na 2 godziny", "amount": 80 },
+      { "text": "Odmawiam i odpoczywam", "amount": 0 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Porządki w szafie",
+    "question": "Masz sporo nienoszonych ubrań. Co z nimi zrobisz?",
+    "answers": [
+      { "text": "Sprzedaję w internecie", "amount": 120 },
+      { "text": "Oddaję potrzebującym", "amount": 0 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Wyjście ze znajomymi",
+    "question": "Znajomi zapraszają Cię na miasto. Jak spędzisz wieczór?",
+    "answers": [
+      { "text": "Restauracja i kino", "amount": -150 },
+      { "text": "Tylko kino", "amount": -40 },
+      { "text": "Wieczór gier w domu", "amount": -15 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Zakupy spożywcze",
+    "question": "Lodówka jest pusta. Jak robisz zakupy?",
+    "answers": [
+      { "text": "Z listą, w dyskoncie", "amount": -120 },
+      { "text": "Bez listy, co wpadnie w oko", "amount": -220 },
+      { "text": "Zamawiam jedzenie na wynos", "amount": -300 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Wielka wyprzedaż",
+    "question": "Kurtka jest przeceniona o 50%, ale masz już dwie. Kupujesz?",
+    "answers": [
+      { "text": "Kupuję, taka okazja!", "amount": -200 },
+      { "text": "Nie potrzebuję jej", "amount": 0 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Korepetycje",
+    "question": "Sąsiad szuka kogoś, kto pomoże jego dziecku w matematyce.",
+    "answers": [
+      { "text": "Pomagam przez cały tydzień", "amount": 200 },
+      { "text": "Pomagam jeden raz", "amount": 60 },
+      { "text": "Nie mam czasu", "amount": 0 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Ból zęba",
+    "question": "Ząb zaczyna boleć. Co robisz?",
+    "answers": [
+      { "text": "Prywatny dentysta od razu", "amount": -300 },
+      { "text": "Wizyta na NFZ i leki", "amount": -30 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Zapomniane subskrypcje",
+    "question": "Płacisz za 3 serwisy, a używasz jednego. Co robisz?",
+    "answers": [
+      { "text": "Zostawiam wszystkie", "amount": -110 },
+      { "text": "Zostawiam tylko jeden", "amount": -35 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Zwrot podatku",
+    "question": "Należy Ci się zwrot. Jak rozliczasz PIT?",
+    "answers": [
+      { "text": "Samodzielnie przez internet", "amount": 300 },
+      { "text": "Płacę za pomoc biura", "amount": 200 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Urodziny przyjaciela",
+    "question": "Zbliżają się urodziny. Jaki prezent wybierasz?",
+    "answers": [
+      { "text": "Drogi gadżet", "amount": -180 },
+      { "text": "Książka", "amount": -45 },
+      { "text": "Własnoręcznie zrobiony prezent", "amount": -10 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Zepsuty rower",
+    "question": "Rower wymaga naprawy. Jak to rozwiązujesz?",
+    "answers": [
+      { "text": "Oddaję do serwisu", "amount": -140 },
+      { "text": "Kupuję części i naprawiam sam", "amount": -50 },
+      { "text": "Sprzedaję go na części", "amount": 90 }
+    ]
+  }
+]
