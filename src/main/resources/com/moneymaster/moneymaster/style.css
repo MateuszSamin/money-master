@@ -299,3 +299,19 @@
     -fx-text-fill: #4a5470;
     -fx-font-size: 13px;
 }
+
+.time-dot {
+    -fx-fill: #ff9a3c;
+}
+.time-dot-used {
+    -fx-fill: #4a4b55;
+}
+.time-label {
+    -fx-text-fill: #c4c7d1;
+    -fx-font-size: 12px;
+}
+.option-time {
+    -fx-text-fill: #4a5470;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}

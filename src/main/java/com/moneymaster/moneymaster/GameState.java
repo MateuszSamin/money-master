@@ -14,6 +14,10 @@ public class GameState {
     private double balance;
     private List<Choice> history = new ArrayList<>();
     private GameEvent.Scenario currentEvent;
+    public static final int MAX_TIME_POINTS = 8;
+    private static final int DAYS_IN_WEEK = 7;
+    private int timePoints = MAX_TIME_POINTS;
+    public static final int WEEKLY_COST = 200;
 
     private GameState() {
     }
@@ -26,11 +30,31 @@ public class GameState {
         this.totalRounds = totalRounds;
     }
 
-    public void applyChoice(String question, String answer, EventType type, double amount) {
-        history.add(new Choice(currentRound, question, answer, type));
-        balance += amount;
+    public void applyChoice(String question, GameEvent.Answer answer, EventType type) {
+        history.add(new Choice(currentRound, question, answer.text(), type));
+        balance += answer.amount();
+        timePoints -= answer.timeCost();
         currentRound++;
+
+        if (isNewWeek()) {
+            timePoints = MAX_TIME_POINTS;
+            balance -= WEEKLY_COST;
+        }
     }
+
+    public boolean isNewWeek() {
+        return (currentRound - 1) % DAYS_IN_WEEK == 0;
+    }
+
+    public boolean isBankrupt() {
+        return balance < 0;
+    }
+
+    public int getDaysToNewWeek() {
+        return DAYS_IN_WEEK - (currentRound - 1) % DAYS_IN_WEEK;
+    }
+
+    public int getTimePoints() { return timePoints; }
 
     public int getRemainingRounds() {
         return totalRounds - currentRound + 1;

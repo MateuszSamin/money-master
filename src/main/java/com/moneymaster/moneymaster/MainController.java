@@ -29,6 +29,8 @@ public class MainController {
     @FXML VBox notificationsBox;
     @FXML Button saveBtn;
     @FXML Button exitBtn;
+    @FXML HBox timeBox;
+    @FXML Label timeLabel;
 
     private Player player;
 
@@ -57,6 +59,17 @@ public class MainController {
         balanceLabel.setText(formatMoney(state.getBalance()));
         goalLabel.setText(formatMoney(state.getGoal()));
         daysLabel.setText(state.getRemainingRounds() + " dni");
+        refreshTime(state);
+    }
+
+    private void refreshTime(GameState state) {
+        timeBox.getChildren().clear();
+        for (int i = 0; i < GameState.MAX_TIME_POINTS; i++) {
+            Circle dot = new Circle(6);
+            dot.getStyleClass().add(i < state.getTimePoints() ? "time-dot" : "time-dot-used");
+            timeBox.getChildren().add(dot);
+        }
+        timeLabel.setText("Nowy tydzień za: " + state.getDaysToNewWeek() + " dni");
     }
 
     private void showEvent(GameEvent.Scenario event) {
@@ -74,7 +87,12 @@ public class MainController {
         String balance = formatMoney(state.getBalance());
         String goal = formatMoney(state.getGoal());
 
-        if (player.isGoalReached()) {
+        if (state.isBankrupt()) {
+            eventTitle.setText("Bankructwo!");
+            eventSubtitle.setText("Na jedzenie i rachunki zabrakło Ci "
+                    + formatMoney(-state.getBalance()) + ".");
+            addNotification("Koniec gry");
+        } else if (player.isGoalReached()) {
             eventTitle.setText("Wygrana! Cel osiągnięty");
             eventSubtitle.setText("Masz " + balance + ", a Twój cel to " + goal + ".");
             addNotification("Wygrana!");
@@ -97,7 +115,13 @@ public class MainController {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        HBox row = new HBox(name, spacer, amount);
+        HBox row = new HBox(12, name, spacer);
+        if (answer.timeCost() > 0) {
+            Label time = new Label("Czas: " + answer.timeCost());
+            time.getStyleClass().add("option-time");
+            row.getChildren().add(time);
+        }
+        row.getChildren().add(amount);
         row.setAlignment(Pos.CENTER_LEFT);
         row.getStyleClass().add("option-row");
         row.setDisable(!player.canAfford(answer));
@@ -108,6 +132,13 @@ public class MainController {
     private void chooseOption(GameEvent.Answer answer) {
         player.choose(answer);
         addNotification(answer.text() + " (" + formatAmount(answer.amount()) + ")");
+
+        if (player.getState().isNewWeek()) {
+            addNotification("Jedzenie i rachunki (" + formatAmount(-GameState.WEEKLY_COST) + ")");
+            if (!player.isGameOver()) {
+                addNotification("Nowy tydzień: czas odnowiony");
+            }
+        }
         refreshView();
     }
 

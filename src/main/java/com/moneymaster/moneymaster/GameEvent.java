@@ -11,9 +11,19 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.function.Predicate;
 
 public class GameEvent {
-    public record Answer(String text, int amount) {
+    private static final int MONEY_PER_TIME_POINT = 50;
+
+    public record Answer(String text, int amount, boolean work, int time) {
+        public int timeCost() {
+            int cost = time;
+            if (cost == 0 && work && amount > 0) {
+                cost = (int) Math.ceil((double) amount / MONEY_PER_TIME_POINT);
+            }
+            return Math.min(cost, GameState.MAX_TIME_POINTS);
+        }
     }
 
     public record Scenario(EventType type, String title, String question, List<Answer> answers) {
@@ -26,10 +36,9 @@ public class GameEvent {
         this.scenarios = loadScenarios();
     }
 
-    public Scenario draw(List<Choice> history, double balance) {
+    public Scenario draw(List<Choice> history, Predicate<Answer> available) {
         List<Scenario> possible = scenarios.stream()
-                .filter(scenario -> scenario.answers().stream()
-                        .anyMatch(answer -> balance + answer.amount() >= 0))
+                .filter(scenario -> scenario.answers().stream().anyMatch(available))
                 .toList();
         if (possible.isEmpty()) {
             return null;

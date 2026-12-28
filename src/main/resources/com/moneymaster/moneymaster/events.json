@@ -4,8 +4,9 @@
     "title": "Telefon się zepsuł!",
     "question": "Wybierz opcję naprawy:",
     "answers": [
-      { "text": "Tania naprawa", "amount": -100 },
-      { "text": "Solidna naprawa", "amount": -500 }
+      { "text": "Tania naprawa", "amount": -300, "time": 3 },
+      { "text": "Solidna naprawa", "amount": -800 },
+      { "text":  "Nie naprawiaj", "amount":  0, "time": 8}
     ]
   },
   {
@@ -13,8 +14,8 @@
     "title": "Dodatkowa zmiana w pracy",
     "question": "Szef pyta, czy zostaniesz dłużej. Co robisz?",
     "answers": [
-      { "text": "Biorę całą zmianę", "amount": 250 },
-      { "text": "Zostaję na 2 godziny", "amount": 80 },
+      { "text": "Biorę całą zmianę", "amount": 250, "work": true, "time": 2 },
+      { "text": "Zostaję na 2 godziny", "amount": 75, "work": true, "time": 1 },
       { "text": "Odmawiam i odpoczywam", "amount": 0 }
     ]
   },
@@ -23,7 +24,7 @@
     "title": "Porządki w szafie",
     "question": "Masz sporo nienoszonych ubrań. Co z nimi zrobisz?",
     "answers": [
-      { "text": "Sprzedaję w internecie", "amount": 120 },
+      { "text": "Sprzedaję w internecie", "amount": 120, "time": 2 },
       { "text": "Oddaję potrzebującym", "amount": 0 }
     ]
   },
@@ -32,9 +33,9 @@
     "title": "Wyjście ze znajomymi",
     "question": "Znajomi zapraszają Cię na miasto. Jak spędzisz wieczór?",
     "answers": [
-      { "text": "Restauracja i kino", "amount": -150 },
-      { "text": "Tylko kino", "amount": -40 },
-      { "text": "Wieczór gier w domu", "amount": -15 }
+      { "text": "Restauracja i kino", "amount": -150, "time": 2 },
+      { "text": "Tylko kino", "amount": -40, "time": 2 },
+      { "text": "Wieczór gier w domu", "amount": -15, "time": 2 }
     ]
   },
   {
@@ -42,8 +43,8 @@
     "title": "Zakupy spożywcze",
     "question": "Lodówka jest pusta. Jak robisz zakupy?",
     "answers": [
-      { "text": "Z listą, w dyskoncie", "amount": -120 },
-      { "text": "Bez listy, co wpadnie w oko", "amount": -220 },
+      { "text": "Z listą, w dyskoncie", "amount": -120, "time": 2 },
+      { "text": "Bez listy, co wpadnie w oko", "amount": -220, "time": 1 },
       { "text": "Zamawiam jedzenie na wynos", "amount": -300 }
     ]
   },
@@ -61,8 +62,8 @@
     "title": "Korepetycje",
     "question": "Sąsiad szuka kogoś, kto pomoże jego dziecku w matematyce.",
     "answers": [
-      { "text": "Pomagam przez cały tydzień", "amount": 200 },
-      { "text": "Pomagam jeden raz", "amount": 60 },
+      { "text": "Pomagam przez cały tydzień", "amount": 200, "work": true },
+      { "text": "Pomagam jeden raz", "amount": 60, "work": true },
       { "text": "Nie mam czasu", "amount": 0 }
     ]
   },
@@ -72,7 +73,7 @@
     "question": "Ząb zaczyna boleć. Co robisz?",
     "answers": [
       { "text": "Prywatny dentysta od razu", "amount": -300 },
-      { "text": "Wizyta na NFZ i leki", "amount": -30 }
+      { "text": "Wizyta na NFZ i leki", "amount": -30, "time": 4 }
     ]
   },
   {
@@ -81,7 +82,7 @@
     "question": "Płacisz za 3 serwisy, a używasz jednego. Co robisz?",
     "answers": [
       { "text": "Zostawiam wszystkie", "amount": -110 },
-      { "text": "Zostawiam tylko jeden", "amount": -35 }
+      { "text": "Zostawiam tylko jeden", "amount": -35, "time": 1 }
     ]
   },
   {
@@ -89,7 +90,7 @@
     "title": "Zwrot podatku",
     "question": "Należy Ci się zwrot. Jak rozliczasz PIT?",
     "answers": [
-      { "text": "Samodzielnie przez internet", "amount": 300 },
+      { "text": "Samodzielnie przez internet", "amount": 300, "time": 2 },
       { "text": "Płacę za pomoc biura", "amount": 200 }
     ]
   },
@@ -100,7 +101,7 @@
     "answers": [
       { "text": "Drogi gadżet", "amount": -180 },
       { "text": "Książka", "amount": -45 },
-      { "text": "Własnoręcznie zrobiony prezent", "amount": -10 }
+      { "text": "Własnoręcznie zrobiony prezent", "amount": -10, "time": 3 }
     ]
   },
   {
@@ -109,8 +110,48 @@
     "question": "Rower wymaga naprawy. Jak to rozwiązujesz?",
     "answers": [
       { "text": "Oddaję do serwisu", "amount": -140 },
-      { "text": "Kupuję części i naprawiam sam", "amount": -50 },
+      { "text": "Kupuję części i naprawiam sam", "amount": -50, "time": 3 },
       { "text": "Sprzedaję go na części", "amount": 90 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Zlecenie w internecie",
+    "question": "Ktoś szuka osoby do przepisania tekstów. Ile bierzesz?",
+    "answers": [
+      { "text": "Całe zlecenie", "amount": 300, "work": true },
+      { "text": "Tylko część", "amount": 120, "work": true },
+      { "text": "Nie biorę", "amount": 0 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Opieka nad psem",
+    "question": "Sąsiadka wyjeżdża i szuka opieki dla psa.",
+    "answers": [
+      { "text": "Opiekuję się cały weekend", "amount": 150, "work": true },
+      { "text": "Tylko jeden spacer", "amount": 40, "work": true },
+      { "text": "Odmawiam", "amount": 0 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Pomoc przy przeprowadzce",
+    "question": "Znajomy płaci za pomoc w noszeniu mebli.",
+    "answers": [
+      { "text": "Pomagam cały dzień", "amount": 180, "work": true },
+      { "text": "Pomagam do południa", "amount": 90, "work": true },
+      { "text": "Nie mam siły", "amount": 0 }
+    ]
+  },
+  {
+    "type": "SIMPLE",
+    "title": "Roznoszenie ulotek",
+    "question": "Pizzeria szuka kogoś do rozdawania ulotek.",
+    "answers": [
+      { "text": "Cała dzielnica", "amount": 100, "work": true },
+      { "text": "Jedna ulica", "amount": 50, "work": true },
+      { "text": "Odmawiam", "amount": 0 }
     ]
   }
 ]

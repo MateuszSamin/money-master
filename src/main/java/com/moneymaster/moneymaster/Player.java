@@ -16,20 +16,21 @@ public class Player {
 
     public void choose(GameEvent.Answer answer) {
         GameEvent.Scenario event = state.getCurrentEvent();
-        state.applyChoice(event.title(), answer.text(), event.type(), answer.amount());
+        state.applyChoice(event.title(), answer, event.type());
         nextEvent();
     }
 
     private void nextEvent() {
-        if (state.getRemainingRounds() <= 0) {
+        if (state.getRemainingRounds() <= 0 || state.isBankrupt()) {
             state.setCurrentEvent(null);
         } else {
-            state.setCurrentEvent(gameEvent.draw(state.getHistory(), state.getBalance()));
+            state.setCurrentEvent(gameEvent.draw(state.getHistory(), this::canAfford));
         }
     }
 
     public boolean canAfford(GameEvent.Answer answer) {
-        return state.getBalance() + answer.amount() >= 0;
+        return state.getBalance() + answer.amount() >= 0
+                && answer.timeCost() <= state.getTimePoints();
     }
 
     public boolean isGameOver() {

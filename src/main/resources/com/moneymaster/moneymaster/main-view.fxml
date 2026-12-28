@@ -32,7 +32,7 @@
                 styleClass="secondary-button, toolbar-button" onAction="#onExit"/>
     </HBox>
 
-    <HBox spacing="40" GridPane.rowIndex="1" GridPane.columnIndex="0">
+    <HBox spacing="24" GridPane.rowIndex="1" GridPane.columnIndex="0">
         <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
             <Label text="STAN KONTA" styleClass="stat-title"/>
             <Label fx:id="balanceLabel" styleClass="stat-value"/>
@@ -44,6 +44,11 @@
         <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
             <Label text="POZOSTAŁO" styleClass="stat-title"/>
             <Label fx:id="daysLabel" styleClass="stat-value"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label text="PUNKTY CZASU" styleClass="stat-title"/>
+            <HBox fx:id="timeBox" spacing="6"/>
+            <Label fx:id="timeLabel" styleClass="time-label"/>
         </VBox>
     </HBox>
 
