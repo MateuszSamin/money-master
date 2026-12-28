@@ -15,8 +15,10 @@ import java.util.function.Predicate;
 
 public class GameEvent {
     private static final int MONEY_PER_TIME_POINT = 50;
+    private static final int MIN_DELAY = 2;
+    private static final int MAX_DELAY = 6;
 
-    public record Answer(String text, int amount, boolean work, int time) {
+    public record Answer(String text, int amount, boolean work, int time, String next, int chance) {
         public int timeCost() {
             int cost = time;
             if (cost == 0 && work && amount > 0) {
@@ -26,7 +28,11 @@ public class GameEvent {
         }
     }
 
-    public record Scenario(EventType type, String title, String question, List<Answer> answers) {
+    public record Scenario(EventType type, String title, String question,
+                           boolean followUp, List<Answer> answers) {
+    }
+
+    public record FollowUp(String title, int round) {
     }
 
     private final List<Scenario> scenarios;
@@ -37,23 +43,46 @@ public class GameEvent {
     }
 
     public Scenario draw(List<Choice> history, Predicate<Answer> available) {
+        Set<String> seen = titles(history);
         List<Scenario> possible = scenarios.stream()
+                .filter(scenario -> !scenario.followUp())
+                .filter(scenario -> scenario.type() != EventType.COMPLEX
+                        || !seen.contains(scenario.title()))
                 .filter(scenario -> scenario.answers().stream().anyMatch(available))
                 .toList();
         if (possible.isEmpty()) {
             return null;
         }
 
-        int from = Math.max(0, history.size() - scenarios.size() / 2);
-        Set<String> recent = history.subList(from, history.size()).stream()
-                .map(Choice::question)
-                .collect(Collectors.toSet());
+        int from = Math.max(0, history.size() - possible.size() / 2);
+        Set<String> recent = titles(history.subList(from, history.size()));
         List<Scenario> fresh = possible.stream()
                 .filter(scenario -> !recent.contains(scenario.title()))
                 .toList();
 
         List<Scenario> pool = fresh.isEmpty() ? possible : fresh;
         return pool.get(random.nextInt(pool.size()));
+    }
+
+    private Set<String> titles(List<Choice> choices) {
+        return choices.stream().map(Choice::question).collect(Collectors.toSet());
+    }
+
+    public FollowUp rollFollowUp(Answer answer, int currentRound) {
+        if (answer.next() == null || random.nextInt(100) >= answer.chance()) {
+            return null;
+        }
+        int delay = MIN_DELAY + random.nextInt(MAX_DELAY - MIN_DELAY + 1);
+        return new FollowUp(answer.next(), currentRound + delay);
+    }
+
+    public Scenario find(String title) {
+        for (Scenario scenario : scenarios) {
+            if (scenario.title().equals(title)) {
+                return scenario;
+            }
+        }
+        return null;
     }
 
     private List<Scenario> loadScenarios() throws IOException {
@@ -66,6 +95,17 @@ public class GameEvent {
             if (loaded == null || loaded.length == 0) {
                 throw new IOException("Plik events.json jest pusty");
             }
+            Set<String> allTitles = List.of(loaded).stream()
+                    .map(Scenario::title).collect(Collectors.toSet());
+            for (Scenario scenario : loaded) {
+                for (Answer answer : scenario.answers()) {
+                    if (answer.next() != null && !allTitles.contains(answer.next())) {
+                        System.err.println("events.json: brak zadania \"" + answer.next() + "\"");
+                        throw new IOException("Brak zadania: " + answer.next());
+                    }
+                }
+            }
+
             return List.of(loaded);
         } catch (JsonParseException exception) {
             throw new IOException("Błąd w pliku events.json", exception);

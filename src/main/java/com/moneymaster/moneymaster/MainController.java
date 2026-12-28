@@ -89,7 +89,7 @@ public class MainController {
 
         if (state.isBankrupt()) {
             eventTitle.setText("Bankructwo!");
-            eventSubtitle.setText("Na jedzenie i rachunki zabrakło Ci "
+            eventSubtitle.setText("Do zapłaty zabrakło Ci "
                     + formatMoney(-state.getBalance()) + ".");
             addNotification("Koniec gry");
         } else if (player.isGoalReached()) {

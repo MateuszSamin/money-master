@@ -1,12 +1,149 @@
 [
   {
-    "type": "SIMPLE",
+    "type": "COMPLEX",
     "title": "Telefon się zepsuł!",
     "question": "Wybierz opcję naprawy:",
     "answers": [
-      { "text": "Tania naprawa", "amount": -300, "time": 3 },
+      { "text": "Tania naprawa", "amount": -300, "time": 3, "next": "Fatalna awaria telefonu!", "chance": 60 },
       { "text": "Solidna naprawa", "amount": -800 },
-      { "text":  "Nie naprawiaj", "amount":  0, "time": 8}
+      { "text": "Nie naprawiaj", "amount": 0, "time": 7, "next": "Telefon padł na dobre!", "chance": 95 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Fatalna awaria telefonu!",
+    "question": "Tania naprawa nie wytrzymała. Teraz musisz zapłacić więcej.",
+    "answers": [
+      { "text": "Wymiana płyty głównej", "amount": -500 },
+      { "text": "Nowy telefon", "amount": -1000 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Telefon padł na dobre!",
+    "question": "Nienaprawiony telefon przestał działać. Potrzebujesz innego.",
+    "answers": [
+      { "text": "Używany telefon", "amount": -700 },
+      { "text": "Nowy telefon", "amount": -1200 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Wielka wyprzedaż",
+    "question": "Kurtka jest przeceniona o 50%, ale masz już dwie. Kupujesz?",
+    "answers": [
+      { "text": "Kupuję, taka okazja!", "amount": -200, "next": "Kupiec na kurtkę", "chance": 70 },
+      { "text": "Nie potrzebuję jej", "amount": 0 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Kupiec na kurtkę",
+    "question": "Ktoś chce odkupić kurtkę z wyprzedaży. Sprzedajesz?",
+    "answers": [
+      { "text": "Sprzedaję", "amount": 300, "time": 2 },
+      { "text": "Zostawiam ją sobie", "amount": 0 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Ból zęba",
+    "question": "Ząb zaczyna boleć. Co robisz?",
+    "answers": [
+      { "text": "Prywatny dentysta od razu", "amount": -300 },
+      { "text": "Wizyta na NFZ i leki", "amount": -30, "time": 4, "next": "Zapalenie zęba", "chance": 20 },
+      { "text": "Biorę tabletkę i czekam", "amount": -10, "next": "Zapalenie zęba", "chance": 90 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Zapalenie zęba",
+    "question": "Ból wrócił i jest dużo gorzej. Potrzebne jest leczenie kanałowe.",
+    "answers": [
+      { "text": "Leczenie prywatne", "amount": -700 },
+      { "text": "Szukam terminu na NFZ", "amount": -150, "time": 5 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Zepsuty rower",
+    "question": "Rower wymaga naprawy. Jak to rozwiązujesz?",
+    "answers": [
+      { "text": "Oddaję do serwisu", "amount": -140 },
+      { "text": "Kupuję części i naprawiam sam", "amount": -50, "time": 3, "next": "Rower znów się zepsuł", "chance": 40 },
+      { "text": "Sprzedaję go na części", "amount": 90, "time": 4 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Rower znów się zepsuł",
+    "question": "Domowa naprawa nie wytrzymała. Co teraz?",
+    "answers": [
+      { "text": "Oddaję do serwisu", "amount": -250 },
+      { "text": "Sprzedaję na złom", "amount": 30, "time": 1 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Zapomniane subskrypcje",
+    "question": "Płacisz za 3 serwisy, a używasz jednego. Co robisz?",
+    "answers": [
+      { "text": "Zostawiam wszystkie", "amount": -110, "next": "Podwyżka subskrypcji", "chance": 80 },
+      { "text": "Zostawiam tylko jeden", "amount": -35, "time": 1 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Podwyżka subskrypcji",
+    "question": "Wszystkie 3 serwisy podniosły ceny. Co robisz?",
+    "answers": [
+      { "text": "Płacę dalej za wszystkie", "amount": -200 },
+      { "text": "Rezygnuję z dwóch", "amount": -45, "time": 2 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Zwrot podatku",
+    "question": "Należy Ci się zwrot. Jak rozliczasz PIT?",
+    "answers": [
+      { "text": "Samodzielnie przez internet", "amount": 300, "time": 2, "next": "Błąd w zeznaniu", "chance": 25 },
+      { "text": "Płacę za pomoc biura", "amount": 200 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Błąd w zeznaniu",
+    "question": "Urząd znalazł błąd w Twoim PIT. Jak go poprawiasz?",
+    "answers": [
+      { "text": "Płacę księgowej", "amount": -150 },
+      { "text": "Poprawiam samodzielnie", "amount": 0, "time": 3 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Korepetycje",
+    "question": "Sąsiad szuka kogoś, kto pomoże jego dziecku w matematyce.",
+    "answers": [
+      { "text": "Pomagam przez cały tydzień", "amount": 200, "work": true, "next": "Sąsiad poleca Cię dalej", "chance": 60 },
+      { "text": "Pomagam jeden raz", "amount": 60, "work": true },
+      { "text": "Nie mam czasu", "amount": 0 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Sąsiad poleca Cię dalej",
+    "question": "Znajomi sąsiada też szukają korepetytora i płacą więcej.",
+    "answers": [
+      { "text": "Biorę nowych uczniów", "amount": 350, "work": true, "time": 4 },
+      { "text": "Odmawiam", "amount": 0 }
     ]
   },
   {
@@ -50,68 +187,12 @@
   },
   {
     "type": "SIMPLE",
-    "title": "Wielka wyprzedaż",
-    "question": "Kurtka jest przeceniona o 50%, ale masz już dwie. Kupujesz?",
-    "answers": [
-      { "text": "Kupuję, taka okazja!", "amount": -200 },
-      { "text": "Nie potrzebuję jej", "amount": 0 }
-    ]
-  },
-  {
-    "type": "SIMPLE",
-    "title": "Korepetycje",
-    "question": "Sąsiad szuka kogoś, kto pomoże jego dziecku w matematyce.",
-    "answers": [
-      { "text": "Pomagam przez cały tydzień", "amount": 200, "work": true },
-      { "text": "Pomagam jeden raz", "amount": 60, "work": true },
-      { "text": "Nie mam czasu", "amount": 0 }
-    ]
-  },
-  {
-    "type": "SIMPLE",
-    "title": "Ból zęba",
-    "question": "Ząb zaczyna boleć. Co robisz?",
-    "answers": [
-      { "text": "Prywatny dentysta od razu", "amount": -300 },
-      { "text": "Wizyta na NFZ i leki", "amount": -30, "time": 4 }
-    ]
-  },
-  {
-    "type": "SIMPLE",
-    "title": "Zapomniane subskrypcje",
-    "question": "Płacisz za 3 serwisy, a używasz jednego. Co robisz?",
-    "answers": [
-      { "text": "Zostawiam wszystkie", "amount": -110 },
-      { "text": "Zostawiam tylko jeden", "amount": -35, "time": 1 }
-    ]
-  },
-  {
-    "type": "SIMPLE",
-    "title": "Zwrot podatku",
-    "question": "Należy Ci się zwrot. Jak rozliczasz PIT?",
-    "answers": [
-      { "text": "Samodzielnie przez internet", "amount": 300, "time": 2 },
-      { "text": "Płacę za pomoc biura", "amount": 200 }
-    ]
-  },
-  {
-    "type": "SIMPLE",
     "title": "Urodziny przyjaciela",
     "question": "Zbliżają się urodziny. Jaki prezent wybierasz?",
     "answers": [
       { "text": "Drogi gadżet", "amount": -180 },
       { "text": "Książka", "amount": -45 },
       { "text": "Własnoręcznie zrobiony prezent", "amount": -10, "time": 3 }
-    ]
-  },
-  {
-    "type": "SIMPLE",
-    "title": "Zepsuty rower",
-    "question": "Rower wymaga naprawy. Jak to rozwiązujesz?",
-    "answers": [
-      { "text": "Oddaję do serwisu", "amount": -140 },
-      { "text": "Kupuję części i naprawiam sam", "amount": -50, "time": 3 },
-      { "text": "Sprzedaję go na części", "amount": 90 }
     ]
   },
   {

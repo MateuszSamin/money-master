@@ -14,10 +14,11 @@ public class GameState {
     private double balance;
     private List<Choice> history = new ArrayList<>();
     private GameEvent.Scenario currentEvent;
-    public static final int MAX_TIME_POINTS = 8;
+    public static final int MAX_TIME_POINTS = 7;
     private static final int DAYS_IN_WEEK = 7;
     private int timePoints = MAX_TIME_POINTS;
-    public static final int WEEKLY_COST = 200;
+    public static final int WEEKLY_COST = 250;
+    private List<GameEvent.FollowUp> followUps = new ArrayList<>();
 
     private GameState() {
     }
@@ -58,6 +59,20 @@ public class GameState {
 
     public int getRemainingRounds() {
         return totalRounds - currentRound + 1;
+    }
+
+    public void addFollowUp(GameEvent.FollowUp followUp) {
+        followUps.add(followUp);
+    }
+
+    public GameEvent.FollowUp takeDueFollowUp() {
+        for (GameEvent.FollowUp followUp : followUps) {
+            if (followUp.round() <= currentRound) {
+                followUps.remove(followUp);
+                return followUp;
+            }
+        }
+        return null;
     }
 
     public String getId() { return id; }
