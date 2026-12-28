@@ -1,6 +1,64 @@
 [
   {
     "type": "COMPLEX",
+    "title": "Randka w restauracji",
+    "question": "Kolacja się udała, a kelner przynosi rachunek na 160 zł. Kto płaci?",
+    "answers": [
+      { "text": "Płacę za całość", "amount": -160, "next": "Druga randka: zaproszenie", "chance": 100 },
+      { "text": "Dzielimy rachunek na pół", "amount": -80 },
+      { "text": "Nie płacę wcale", "amount": 0, "next": "Druga randka: Twoja kolej", "chance": 100 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Druga randka: zaproszenie",
+    "question": "Rachunek wynosi aż 320 zł, ale ostatnio był na Ciebie. Tym razem płaci druga osoba.",
+    "answers": [
+      { "text": "Dziękuję za zaproszenie", "amount": 0 },
+      { "text": "Mimo to dzielimy na pół", "amount": -160 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Druga randka: Twoja kolej",
+    "question": "Rachunek wynosi aż 320 zł. Ostatnio zapłaciła druga osoba, więc teraz płacisz Ty.",
+    "answers": [
+      { "text": "Płacę za całość", "amount": -320 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Kurs zawodowy",
+    "question": "Kurs kosztuje 700 zł i zajmuje trochę czasu, ale może otworzyć drogę do lepszych zleceń. Kupujesz?",
+    "answers": [
+      { "text": "Kupuję kurs", "amount": -700, "time": 2, "next": "Zlecenie po kursie", "chance": 75 },
+      { "text": "Nie tym razem", "amount": 0 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Zlecenie po kursie",
+    "question": "Kurs się opłacił! Ktoś szuka osoby z Twoimi nowymi umiejętnościami.",
+    "answers": [
+      { "text": "Przyjmuję zlecenie", "amount": 2000, "work": true, "time": 2, "next": "Małe zlecenie", "chance": 60 },
+      { "text": "Odmawiam", "amount": 0, "next": "Małe zlecenie", "chance": 40 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Małe zlecenie",
+    "question": "Klient jest zadowolony i wraca z mniejszym zleceniem. Bierzesz?",
+    "answers": [
+      { "text": "Przyjmuję zlecenie", "amount": 1000, "work": true, "time": 1 },
+      { "text": "Odmawiam", "amount": 0 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
     "title": "Telefon się zepsuł!",
     "question": "Wybierz opcję naprawy:",
     "answers": [
@@ -186,13 +244,23 @@
     ]
   },
   {
-    "type": "SIMPLE",
+    "type": "COMPLEX",
     "title": "Urodziny przyjaciela",
     "question": "Zbliżają się urodziny. Jaki prezent wybierasz?",
     "answers": [
       { "text": "Drogi gadżet", "amount": -180 },
       { "text": "Książka", "amount": -45 },
-      { "text": "Własnoręcznie zrobiony prezent", "amount": -10, "time": 3 }
+      { "text": "Własnoręcznie zrobiony prezent", "amount": -10, "time": 3, "next": "Kolejny prezent", "chance": 40 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Kolejny prezent",
+    "question": "Znowu ktoś ma urodziny. Ostatnio był tani prezent i drugi raz już tak nie wypada.",
+    "answers": [
+      { "text": "Porządny prezent", "amount": -150 },
+      { "text": "Drogi gadżet", "amount": -250 }
     ]
   },
   {
