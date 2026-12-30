@@ -139,6 +139,11 @@ public class MainController {
                 addNotification("Nowy tydzień: czas odnowiony");
             }
         }
+
+        if (player.getState().isPayday()) {
+            addNotification("Wypłata (" + formatAmount(GameState.MONTHLY_INCOME) + ")");
+        }
+
         refreshView();
     }
 

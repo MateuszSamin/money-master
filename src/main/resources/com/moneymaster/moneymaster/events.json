@@ -1,6 +1,77 @@
 [
   {
     "type": "COMPLEX",
+    "title": "Cieknący kran",
+    "question": "Kran w kuchni zaczął przeciekać. Co robisz?",
+    "answers": [
+      { "text": "Wzywam hydraulika", "amount": -170 },
+      { "text": "Wymieniam uszczelkę według poradnika", "amount": -20, "time": 2, "next": "Zalane mieszkanie sąsiadów", "chance": 35 },
+      { "text": "Podstawiam miskę", "amount": 0, "next": "Zalane mieszkanie sąsiadów", "chance": 90 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Zalane mieszkanie sąsiadów",
+    "question": "Kran puścił w nocy i woda zalała sufit sąsiadów. Musisz pokryć szkody.",
+    "answers": [
+      { "text": "Płacę za hydraulika i ekipę remontową", "amount": -600 },
+      { "text": "Płacę za hydraulika, sufit maluję własnoręcznie", "amount": -350, "time": 3 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Nowa gra",
+    "question": "Wyszła gra, na którą czekasz od miesięcy. Co robisz?",
+    "answers": [
+      { "text": "Kupuję w dniu premiery", "amount": -280 },
+      { "text": "Kupuję używaną", "amount": -130, "time": 1, "next": "Używana gra nie działa", "chance": 30 },
+      { "text": "Czekam na przecenę", "amount": 0, "next": "Gra w promocji", "chance": 80 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Używana gra nie działa",
+    "question": "Płyta jest porysowana i gra się zawiesza. Co teraz?",
+    "answers": [
+      { "text": "Kupuję nową", "amount": -280 },
+      { "text": "Walczę ze sprzedawcą o zwrot", "amount": 130, "time": 2 },
+      { "text": "Odpuszczam", "amount": 0 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Gra w promocji",
+    "question": "Cierpliwość się opłaciła: gra kosztuje teraz 120 zł zamiast 280 zł. Kupujesz?",
+    "answers": [
+      { "text": "Kupuję", "amount": -120 },
+      { "text": "Już mi przeszło", "amount": 0 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "title": "Praca na festynie",
+    "question": "Organizatorzy festynu szukają osób do obsługi stoisk.",
+    "answers": [
+      { "text": "Pracuję cały dzień", "amount": 220, "work": true, "time": 4, "next": "Propozycja od organizatorów", "chance": 50 },
+      { "text": "Biorę kilka godzin", "amount": 100, "work": true, "time": 2 },
+      { "text": "Idę tylko jako gość", "amount": -40 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
+    "followUp": true,
+    "title": "Propozycja od organizatorów",
+    "question": "Twoja praca na festynie zrobiła wrażenie. Dostajesz ofertę przy większej imprezie.",
+    "answers": [
+      { "text": "Przyjmuję", "amount": 400, "work": true, "time": 3 },
+      { "text": "Odmawiam", "amount": 0 }
+    ]
+  },
+  {
+    "type": "COMPLEX",
     "title": "Randka w restauracji",
     "question": "Kolacja się udała, a kelner przynosi rachunek na 160 zł. Kto płaci?",
     "answers": [

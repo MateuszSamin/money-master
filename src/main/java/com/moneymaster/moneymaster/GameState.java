@@ -18,6 +18,8 @@ public class GameState {
     private static final int DAYS_IN_WEEK = 7;
     private int timePoints = MAX_TIME_POINTS;
     public static final int WEEKLY_COST = 250;
+    private static final int DAYS_IN_MONTH = 30;
+    public static final int MONTHLY_INCOME = 1200;
     private List<GameEvent.FollowUp> followUps = new ArrayList<>();
 
     private GameState() {
@@ -41,10 +43,21 @@ public class GameState {
             timePoints = MAX_TIME_POINTS;
             balance -= WEEKLY_COST;
         }
+
+        if (isPayday()) {
+            balance += MONTHLY_INCOME;
+        }
     }
 
     public boolean isNewWeek() {
         return (currentRound - 1) % DAYS_IN_WEEK == 0;
+    }
+
+    public boolean isPayday() {
+        int finishedDays = currentRound - 1;
+        return finishedDays > 0
+                && finishedDays % DAYS_IN_MONTH == 0
+                && getRemainingRounds() > 0;
     }
 
     public boolean isBankrupt() {
