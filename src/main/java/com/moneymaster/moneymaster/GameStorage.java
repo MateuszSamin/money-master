@@ -25,6 +25,10 @@ public class GameStorage {
         Files.writeString(file, gson.toJson(state));
     }
 
+    public void delete(GameState state) throws IOException {
+        Files.deleteIfExists(SAVES_DIR.resolve(state.getId() + ".json"));
+    }
+
     public List<SavedGame> loadAll() throws IOException {
         List<SavedGame> saves = new ArrayList<>();
         if (!Files.isDirectory(SAVES_DIR)) {

@@ -315,3 +315,20 @@
     -fx-font-size: 14px;
     -fx-font-weight: bold;
 }
+
+.delete-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #8fb3f3;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 14 8 14;
+    -fx-text-fill: #4a5470;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.delete-button:hover {
+    -fx-background-color: #ff8a2a;
+    -fx-border-color: #ff8a2a;
+    -fx-text-fill: #ffffff;
+}
